@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/QuickShop.Api/QuickShop.Api.csproj" />
+    <Project Path="src/QuickShop.Application/QuickShop.Application.csproj" />
+    <Project Path="src/QuickShop.Domain/QuickShop.Domain.csproj" />
+    <Project Path="src/QuickShop.Infrastructure/QuickShop.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/QuickShop.Application.UnitTests/QuickShop.Application.UnitTests.csproj" />
+    <Project Path="tests/QuickShop.Domain.UnitTests/QuickShop.Domain.UnitTests.csproj" />
+  </Folder>
+</Solution>

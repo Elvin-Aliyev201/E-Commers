@@ -1,0 +1,16 @@
+---
+pid: 9656
+cwd: "C:\Users\user\Desktop\QuickShop"
+command: "cd \"C:\\Users\\user\\Desktop\\QuickShop\\quickshop-web\"; npm run dev"
+started_at: 2026-06-07T07:27:04.017Z
+running_for_ms: 585012   
+---
+
+> quickshop-web@0.0.0 dev
+> vite
+
+
+  VITE v8.0.16  ready in 213 ms
+
+  ➜  Local:   http://localhost:5173/
+  ➜  Network: use --host to expose

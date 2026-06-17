@@ -1,0 +1,52 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: quickshop-postgres
+    environment:
+      POSTGRES_DB: quickshop
+      POSTGRES_USER: quickshop
+      POSTGRES_PASSWORD: quickshop123
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U quickshop -d quickshop"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: quickshop-redis
+    ports:
+      - "6380:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: src/QuickShop.Api/Dockerfile
+    container_name: quickshop-api
+    ports:
+      - "5000:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__DefaultConnection: "Host=postgres;Port=5432;Database=quickshop;Username=quickshop;Password=quickshop123"
+      ConnectionStrings__Redis: "redis:6379"
+      Jwt__Secret: "QuickShop-Super-Secret-Key-Min-32-Chars-Long!"
+      Jwt__Issuer: "QuickShop"
+      Jwt__Audience: "QuickShop"
+      Cors__Origins__0: "http://localhost:5173"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
